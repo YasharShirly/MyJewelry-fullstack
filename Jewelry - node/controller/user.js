@@ -67,7 +67,7 @@ export const addUser=async(req,res)=>{
         let u=({
             name:body.name,
             mail:body.mail,
-            id:result[0].insertId,
+            idusers:result[0].insertId,
             role:"USER"
         });
         u.token=generateToken(u);
