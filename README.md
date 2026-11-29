@@ -43,3 +43,48 @@ A full-stack web application for managing and ordering products, built with Reac
     ├── jewelry_prodfororder.sql
     ├── jewelry_products.sql
     └── jewelry_users.sql
+```
+
+---
+
+## 🚀 How to Run Locally
+
+### Prerequisites
+- [Node.js](https://nodejs.org) (LTS)
+- [MySQL](https://dev.mysql.com/downloads/installer/) + MySQL Workbench
+
+### 1. Database
+1. Open MySQL Workbench and create the database:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS jewelry;
+   ```
+2. Select the `jewelry` schema (double-click it) and run the SQL files from the `mysql/` folder in this order:
+   `jewelry_users.sql` → `jewelry_category.sql` → `jewelry_products.sql` → `jewelry_orders.sql` → `jewelry_prodfororder.sql`
+
+### 2. Backend
+```bash
+cd "Jewelry - node"
+npm install
+```
+Create a `.env` file inside `Jewelry - node/`:
+```
+PORT=5000
+SECRET_KEY=any_long_random_string
+DB_PASSWORD=your_mysql_root_password
+```
+Then start the server:
+```bash
+node app.js
+```
+The server should print `app is running on port 5000`.
+
+### 3. Frontend
+In a second terminal:
+```bash
+cd "Jewelry - react"
+npm install
+npm run dev
+```
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+
+> **Note:** The frontend expects the server at `http://localhost:5000`, so keep `PORT=5000`.
